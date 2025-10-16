@@ -1,0 +1,15 @@
+name: hello-world
+on: push
+jobs:
+  my-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First step
+        run: echo "hellow world"
+
+  second-job:
+    needs: my-job  # Waits for my-job to finish successfully
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second step
+        run: echo "this runs after the first job"
